@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finalizar agendamento — Kaprícho Barbearia</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/cliente.css">
+</head>
+<body>
+
+<header class="agendar-topo">
+  <a href="../index.html" class="agendar-voltar" id="btn-voltar-topo" aria-label="Voltar">
+    <i class="fa-solid fa-arrow-left"></i>
+  </a>
+  <div>
+    <strong style="font-size:15px">Finalizar agendamento</strong>
+    <div style="font-size:12px;color:var(--cinza)" id="rotulo-etapa-atual">Escolha um serviço</div>
+  </div>
+</header>
+
+<!-- Indicador de progresso das 6 etapas -->
+<div class="etapas" id="indicador-etapas">
+  <div class="etapa" data-etapa-indicador="1"><div class="etapa__bolha">1</div><span class="etapa__rotulo">Serviço</span></div>
+  <div class="etapa" data-etapa-indicador="2"><div class="etapa__bolha">2</div><span class="etapa__rotulo">Data</span></div>
+  <div class="etapa" data-etapa-indicador="3"><div class="etapa__bolha">3</div><span class="etapa__rotulo">Horário</span></div>
+  <div class="etapa" data-etapa-indicador="4"><div class="etapa__bolha">4</div><span class="etapa__rotulo">Profissional</span></div>
+  <div class="etapa" data-etapa-indicador="5"><div class="etapa__bolha">5</div><span class="etapa__rotulo">Seus dados</span></div>
+  <div class="etapa" data-etapa-indicador="6"><div class="etapa__bolha">6</div><span class="etapa__rotulo">Confirmar</span></div>
+</div>
+
+<main class="agendar-conteudo">
+
+  <!-- ETAPA 1 — SERVIÇO -->
+  <section class="agendar-passo" data-etapa="1">
+    <h2 class="agendar-passo__titulo">Escolha um serviço</h2>
+    <p class="agendar-passo__subtitulo">Selecione o serviço que deseja agendar.</p>
+    <div class="lista-selecao" id="lista-servicos" data-lista-servicos></div>
+  </section>
+
+  <!-- ETAPA 2 — DATA -->
+  <section class="agendar-passo" data-etapa="2" hidden>
+    <h2 class="agendar-passo__titulo">Para quando você gostaria de agendar?</h2>
+    <p class="agendar-passo__subtitulo">Escolha um dia disponível no calendário.</p>
+    <div class="resumo-servico" id="resumo-servico-2"></div>
+    <div class="calendario">
+      <div class="calendario__topo">
+        <strong class="calendario__mes" id="calendario-mes-ano">—</strong>
+        <div class="calendario__nav">
+          <button type="button" id="mes-anterior" aria-label="Mês anterior"><i class="fa-solid fa-chevron-left"></i></button>
+          <button type="button" id="mes-proximo" aria-label="Próximo mês"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+      <div class="calendario__semana">
+        <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+      </div>
+      <div class="calendario__dias" id="calendario-dias"></div>
+    </div>
+  </section>
+
+  <!-- ETAPA 3 — HORÁRIO -->
+  <section class="agendar-passo" data-etapa="3" hidden>
+    <h2 class="agendar-passo__titulo">Que horas?</h2>
+    <p class="agendar-passo__subtitulo" id="subtitulo-data-escolhida">Selecione um horário disponível.</p>
+    <div class="resumo-servico" id="resumo-servico-3"></div>
+    <div class="grade-horarios" id="grade-horarios" data-grade-horarios></div>
+  </section>
+
+  <!-- ETAPA 4 — PROFISSIONAL -->
+  <section class="agendar-passo" data-etapa="4" hidden>
+    <h2 class="agendar-passo__titulo">Gostaria de escolher um especialista específico?</h2>
+    <p class="agendar-passo__subtitulo">Ou deixe com a casa — encaixamos você com quem estiver disponível.</p>
+    <div class="resumo-servico" id="resumo-servico-4"></div>
+    <div class="lista-profissionais" id="lista-profissionais" data-lista-profissionais></div>
+  </section>
+
+  <!-- ETAPA 5 — DADOS DO CLIENTE -->
+  <section class="agendar-passo" data-etapa="5" hidden>
+    <h2 class="agendar-passo__titulo">Seus dados</h2>
+    <p class="agendar-passo__subtitulo">Precisamos de algumas informações para confirmar seu horário.</p>
+    <form id="form-dados-cliente" novalidate>
+      <div class="campo">
+        <label for="campo-nome">Nome completo <span class="obrigatorio">*</span></label>
+        <input type="text" id="campo-nome" placeholder="Digite seu nome completo" required>
+        <span class="campo__erro-msg">Informe seu nome completo.</span>
+      </div>
+      <div class="linha-campos">
+        <div class="campo">
+          <label for="campo-telefone">Telefone <span class="obrigatorio">*</span></label>
+          <input type="tel" id="campo-telefone" placeholder="(00) 00000-0000" required>
+          <span class="campo__erro-msg">Informe um telefone válido.</span>
+        </div>
+        <div class="campo">
+          <label for="campo-whatsapp">WhatsApp</label>
+          <input type="tel" id="campo-whatsapp" placeholder="(00) 00000-0000">
+        </div>
+      </div>
+      <div class="campo">
+        <label for="campo-email">E-mail</label>
+        <input type="email" id="campo-email" placeholder="seuemail@exemplo.com">
+      </div>
+    </form>
+  </section>
+
+  <!-- ETAPA 6 — CONFIRMAÇÃO -->
+  <section class="agendar-passo" data-etapa="6" hidden>
+    <h2 class="agendar-passo__titulo">Seu agendamento</h2>
+    <p class="agendar-passo__subtitulo">Confira os detalhes antes de confirmar.</p>
+    <div class="resumo-agendamento" id="resumo-final"></div>
+  </section>
+
+  <!-- TELA DE SUCESSO -->
+  <section class="sucesso-tela" data-etapa="sucesso" hidden>
+    <div class="sucesso-icone"><i class="fa-solid fa-check"></i></div>
+    <h2>Agendamento realizado com sucesso!</h2>
+    <p>Enviamos os detalhes para o seu contato. Aguardamos você na Kaprícho Barbearia.</p>
+    <a href="../index.html" class="btn btn--dourado">Voltar para o início</a>
+  </section>
+
+</main>
+
+<!-- BARRA FIXA DE AÇÃO -->
+<footer class="agendar-rodape" id="rodape-acoes">
+  <div class="agendar-rodape__conteudo">
+    <div class="agendar-rodape__preco" id="preco-rodape" hidden>
+      <span>Total</span>
+      <strong id="valor-total-rodape">R$ 0,00</strong>
+    </div>
+    <button type="button" class="btn btn--ghost" id="btn-etapa-voltar" hidden>Voltar</button>
+    <button type="button" class="btn btn--dourado btn--bloco" id="btn-etapa-continuar" disabled>Continuar</button>
+  </div>
+</footer>
+
+<script src="../js/storage.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/agendamento.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login administrativo — Kaprícho Barbearia</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+<div class="login-tela">
+  <div class="login-cartao animar-surgir">
+    <div class="login-cartao__marca">
+      <span class="marca__emblema">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="gradOuroLogo" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8a6a1f"/>
+              <stop offset="0.5" stop-color="#c9a24a"/>
+              <stop offset="1" stop-color="#f0d98f"/>
+            </linearGradient>
+          </defs>
+          <polygon points="50,6 94,90 6,90" fill="none" stroke="url(#gradOuroLogo)" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M30 66 L50 30 L70 66" fill="none" stroke="url(#gradOuroLogo)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="50" cy="30" r="4" fill="url(#gradOuroLogo)"/>
+        </svg>
+      </span>
+      <h1>Kaprícho Barbearia</h1>
+      <p>Painel administrativo</p>
+    </div>
+
+    <div class="login-cartao__dica">
+      <strong>Acesso de teste:</strong><br>
+      E-mail: admin@kapricho.com<br>
+      Senha: 123456
+    </div>
+
+    <form id="form-login" novalidate>
+      <div class="campo">
+        <label for="campo-email-login">E-mail</label>
+        <input type="email" id="campo-email-login" placeholder="seuemail@kapricho.com" required>
+        <span class="campo__erro-msg">Informe um e-mail válido.</span>
+      </div>
+      <div class="campo campo-senha">
+        <label for="campo-senha-login">Senha</label>
+        <input type="password" id="campo-senha-login" placeholder="••••••••" required>
+        <button type="button" id="alternar-senha" aria-label="Mostrar senha"><i class="fa-regular fa-eye"></i></button>
+        <span class="campo__erro-msg">Informe sua senha.</span>
+      </div>
+      <button type="submit" class="btn btn--dourado btn--bloco" id="btn-entrar">
+        <i class="fa-solid fa-right-to-bracket"></i> Entrar
+      </button>
+    </form>
+
+    <div class="login-rodape">
+      <a href="../index.html"><i class="fa-solid fa-arrow-left"></i> Voltar para o site</a>
+    </div>
+  </div>
+</div>
+
+<script src="../js/storage.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/login.js"></script>
+</body>
+</html>

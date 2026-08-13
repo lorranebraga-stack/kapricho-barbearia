@@ -1,0 +1,254 @@
+/* ==========================================================================
+   KAPRÍCHO BARBEARIA — admin.css
+   Estilos do painel administrativo: sidebar, topbar, dashboard, tabelas,
+   filtros e a tela de login.
+   ========================================================================== */
+
+.admin-shell { display: grid; grid-template-columns: 264px 1fr; min-height: 100vh; }
+
+/* -------------------------------- SIDEBAR -------------------------------- */
+
+.sidebar {
+  background: var(--preto-suave);
+  border-right: 1px solid var(--borda);
+  display: flex; flex-direction: column;
+  position: sticky; top: 0; height: 100vh;
+  z-index: 300;
+}
+.sidebar__marca { display: flex; align-items: center; gap: 12px; padding: 24px 22px 20px; }
+.sidebar__marca .marca__emblema { width: 38px; height: 38px; }
+.sidebar__marca .marca__nome { font-size: 16px; }
+.sidebar__marca .marca__slogan { font-size: 9.5px; }
+
+.sidebar__nav { flex: 1; padding: 10px 14px; overflow-y: auto; }
+.sidebar__grupo-titulo { font-size: 10.5px; text-transform: uppercase; letter-spacing: .12em; color: var(--cinza-escuro); font-weight: 700; padding: 16px 12px 8px; }
+.sidebar__link {
+  display: flex; align-items: center; gap: 13px;
+  padding: 12px 13px; border-radius: var(--raio-sm);
+  color: var(--branco-suave); font-size: 14px; font-weight: 500;
+  margin-bottom: 3px;
+  transition: background var(--transicao), color var(--transicao);
+  position: relative;
+}
+.sidebar__link i { width: 18px; text-align: center; font-size: 15px; color: var(--cinza); transition: color var(--transicao); }
+.sidebar__link:hover { background: var(--preto-elevado); color: var(--branco); }
+.sidebar__link:hover i { color: var(--dourado-claro); }
+.sidebar__link--ativo { background: var(--preto-elevado); color: var(--branco); }
+.sidebar__link--ativo i { color: var(--dourado-claro); }
+.sidebar__link--ativo::before {
+  content: ''; position: absolute; left: -14px; top: 8px; bottom: 8px; width: 3px;
+  background: var(--gradiente-dourado); border-radius: var(--raio-pill);
+}
+
+.sidebar__rodape { border-top: 1px solid var(--borda); padding: 16px; }
+.sidebar__usuario { display: flex; align-items: center; gap: 11px; padding: 8px; border-radius: var(--raio-sm); margin-bottom: 6px; }
+.sidebar__usuario-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--gradiente-dourado); color: #221a06;
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0;
+}
+.sidebar__usuario-info { flex: 1; min-width: 0; }
+.sidebar__usuario-info strong { display: block; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar__usuario-info span { font-size: 11.5px; color: var(--cinza); }
+.sidebar__sair {
+  display: flex; align-items: center; gap: 11px; width: 100%;
+  padding: 10px 8px; border-radius: var(--raio-sm); color: var(--cinza);
+  font-size: 13.5px; font-weight: 600;
+  transition: background var(--transicao), color var(--transicao);
+}
+.sidebar__sair:hover { background: var(--perigo-bg); color: var(--perigo); }
+
+.sidebar__fechar-mobile { display: none; }
+
+/* -------------------------------- TOPBAR -------------------------------- */
+
+.admin-main { min-width: 0; }
+.topbar {
+  height: 68px;
+  background: var(--gradiente-dourado);
+  background-size: 200% 100%;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px;
+  position: sticky; top: 0; z-index: 200;
+}
+.topbar__esquerda { display: flex; align-items: center; gap: 16px; color: #221a06; }
+.topbar__titulo { font-family: var(--fonte-display); font-weight: 700; font-size: 18px; }
+.topbar__menu-mobile { display: none; color: #221a06; font-size: 19px; }
+.topbar__direita { display: flex; align-items: center; gap: 14px; }
+.topbar__plano { text-align: right; line-height: 1.25; }
+.topbar__plano strong { display: block; font-size: 13.5px; color: #221a06; }
+.topbar__plano span { font-size: 11px; color: rgba(34,26,6,.72); font-weight: 600; }
+.topbar__avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(34,26,6,.16); border: 2px solid rgba(34,26,6,.3);
+  display: flex; align-items: center; justify-content: center;
+  color: #221a06; font-weight: 700; font-size: 13px;
+}
+
+.admin-conteudo { padding: 28px; max-width: 1360px; }
+
+.pagina-cabecalho { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 26px; flex-wrap: wrap; }
+.pagina-cabecalho h1 { font-size: 25px; margin-bottom: 4px; }
+.pagina-cabecalho p { color: var(--cinza); font-size: 14px; }
+
+/* ------------------------------ CARDS KPI ------------------------------ */
+
+.kpi-grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 28px; }
+.kpi-card {
+  background: var(--preto-elevado); border: 1px solid var(--borda);
+  border-radius: var(--raio); padding: 22px;
+  display: flex; flex-direction: column; gap: 14px;
+  transition: border-color var(--transicao), transform var(--transicao);
+}
+.kpi-card:hover { border-color: var(--borda-clara); transform: translateY(-2px); }
+.kpi-card__topo { display: flex; align-items: center; justify-content: space-between; }
+.kpi-card__icone {
+  width: 40px; height: 40px; border-radius: var(--raio-sm);
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+}
+.kpi-card__icone--dourado { background: rgba(201,162,74,.14); color: var(--dourado-claro); }
+.kpi-card__icone--info { background: var(--info-bg); color: var(--info); }
+.kpi-card__icone--sucesso { background: var(--sucesso-bg); color: var(--sucesso); }
+.kpi-card__icone--aviso { background: var(--aviso-bg); color: var(--aviso); }
+.kpi-card__variacao { font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 4px; }
+.kpi-card__variacao--positiva { color: var(--sucesso); }
+.kpi-card__variacao--negativa { color: var(--perigo); }
+.kpi-card__valor { font-family: var(--fonte-display); font-size: 30px; font-weight: 700; }
+.kpi-card__rotulo { font-size: 13px; color: var(--cinza); }
+
+/* -------------------------------- PAINÉIS -------------------------------- */
+
+.painel-bloco {
+  background: var(--preto-elevado); border: 1px solid var(--borda);
+  border-radius: var(--raio); overflow: hidden; margin-bottom: 22px;
+}
+.painel-bloco__cabecalho { display: flex; align-items: center; justify-content: space-between; padding: 20px 22px; border-bottom: 1px solid var(--borda); flex-wrap: wrap; gap: 12px; }
+.painel-bloco__cabecalho h2 { font-size: 16.5px; }
+.painel-bloco__corpo { padding: 22px; }
+
+/* -------------------------------- FILTROS -------------------------------- */
+
+.barra-filtros { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.campo-busca { position: relative; min-width: 220px; flex: 1; }
+.campo-busca i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--cinza-escuro); font-size: 13px; }
+.campo-busca input {
+  width: 100%; padding: 10px 14px 10px 36px;
+  background: var(--preto-suave); border: 1.5px solid var(--borda);
+  border-radius: var(--raio-sm); color: var(--branco); font-size: 13.5px;
+}
+.campo-busca input:focus { border-color: var(--dourado); outline: none; }
+.filtro-select {
+  padding: 10px 14px; background: var(--preto-suave); border: 1.5px solid var(--borda);
+  border-radius: var(--raio-sm); color: var(--branco-suave); font-size: 13.5px; min-width: 150px;
+}
+
+/* -------------------------------- TABELAS -------------------------------- */
+
+.tabela-wrap { overflow-x: auto; }
+table.tabela { width: 100%; border-collapse: collapse; min-width: 640px; }
+.tabela thead th {
+  text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--cinza-escuro); font-weight: 700; padding: 0 16px 12px; border-bottom: 1px solid var(--borda);
+}
+.tabela tbody td { padding: 15px 16px; font-size: 14px; border-bottom: 1px solid var(--borda); vertical-align: middle; }
+.tabela tbody tr:last-child td { border-bottom: none; }
+.tabela tbody tr { transition: background var(--transicao); }
+.tabela tbody tr:hover { background: var(--preto-elevado-2); }
+
+.pessoa-linha { display: flex; align-items: center; gap: 11px; }
+.pessoa-linha__avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--preto-elevado-2); border: 1px solid var(--borda-clara);
+  color: var(--dourado-claro); font-weight: 700; font-size: 12px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.pessoa-linha strong { display: block; font-size: 14px; }
+.pessoa-linha span { font-size: 12px; color: var(--cinza); }
+
+.acoes-tabela { display: flex; gap: 6px; }
+.acao-btn {
+  width: 32px; height: 32px; border-radius: var(--raio-sm);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--preto-suave); color: var(--cinza); font-size: 13px;
+  transition: background var(--transicao), color var(--transicao);
+}
+.acao-btn:hover { background: var(--preto-elevado-2); color: var(--branco); }
+.acao-btn--ver:hover { color: var(--info); }
+.acao-btn--editar:hover { color: var(--dourado-claro); }
+.acao-btn--excluir:hover { color: var(--perigo); }
+.acao-btn--confirmar:hover { color: var(--sucesso); }
+
+/* --------------------------------- TABS --------------------------------- */
+
+.tabs { display: flex; gap: 6px; background: var(--preto-suave); padding: 4px; border-radius: var(--raio-sm); width: fit-content; }
+.tab-btn { padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--cinza); }
+.tab-btn--ativa { background: var(--preto-elevado); color: var(--branco); }
+
+/* ------------------------------ LOGIN ------------------------------ */
+
+.login-tela {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,162,74,.14), transparent 60%),
+    var(--preto);
+}
+.login-cartao {
+  width: 100%; max-width: 400px;
+  background: var(--preto-elevado); border: 1px solid var(--borda);
+  border-radius: var(--raio); padding: 40px 34px;
+  box-shadow: var(--sombra-2);
+}
+.login-cartao__marca { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 30px; }
+.login-cartao__marca .marca__emblema { width: 54px; height: 54px; margin-bottom: 14px; }
+.login-cartao__marca h1 { font-size: 20px; margin-bottom: 4px; }
+.login-cartao__marca p { font-size: 12.5px; color: var(--dourado-claro); letter-spacing: .1em; text-transform: uppercase; }
+.login-cartao__dica {
+  background: var(--preto-suave); border: 1px dashed var(--borda-clara);
+  border-radius: var(--raio-sm); padding: 12px 14px; font-size: 12.5px; color: var(--cinza);
+  margin-bottom: 22px; line-height: 1.6;
+}
+.login-cartao__dica strong { color: var(--branco-suave); }
+.campo-senha { position: relative; }
+.campo-senha button { position: absolute; right: 12px; top: 38px; color: var(--cinza-escuro); }
+.login-rodape { text-align: center; margin-top: 20px; font-size: 12.5px; color: var(--cinza-escuro); }
+.login-rodape a { color: var(--dourado-claro); font-weight: 600; }
+
+/* -------------------------------- OVERLAY MOBILE -------------------------------- */
+
+.sidebar-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 290;
+}
+.sidebar-overlay--ativo { display: block; }
+
+/* ============================================================================
+   RESPONSIVIDADE — ADMIN
+   ============================================================================ */
+
+@media (max-width: 1180px) {
+  .kpi-grade { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 960px) {
+  .admin-shell { grid-template-columns: 1fr; }
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; width: 264px;
+    transform: translateX(-100%);
+    transition: transform .28s ease;
+  }
+  .sidebar--aberta { transform: translateX(0); }
+  .sidebar__fechar-mobile { display: flex; margin-left: auto; color: var(--cinza); width: 30px; height: 30px; align-items: center; justify-content: center; }
+  .topbar__menu-mobile { display: flex; }
+  .admin-conteudo { padding: 18px; }
+}
+
+@media (max-width: 640px) {
+  .kpi-grade { grid-template-columns: 1fr; }
+  .topbar { padding: 0 16px; }
+  .topbar__plano { display: none; }
+  .painel-bloco__cabecalho { flex-direction: column; align-items: stretch; }
+  .barra-filtros { flex-direction: column; align-items: stretch; }
+  .campo-busca { min-width: 0; }
+  .pagina-cabecalho { flex-direction: column; align-items: stretch; }
+  .pagina-cabecalho .btn { width: 100%; }
+}

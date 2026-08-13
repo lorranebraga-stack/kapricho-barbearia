@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaprícho Barbearia — Estilo, tradição e navalha</title>
+<meta name="description" content="Agende seu horário na Kaprícho Barbearia. Corte, barba e cuidado masculino com hora marcada, do jeito que só uma barbearia premium entrega.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/cliente.css">
+</head>
+<body>
+
+<!-- ============================== CABEÇALHO ============================== -->
+<header class="cabecalho">
+  <div class="cabecalho__linha linha-lamina"></div>
+  <div class="cabecalho__conteudo">
+    <a href="index.html" class="marca">
+      <span class="marca__emblema">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="gradOuroLogo" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8a6a1f"/>
+              <stop offset="0.5" stop-color="#c9a24a"/>
+              <stop offset="1" stop-color="#f0d98f"/>
+            </linearGradient>
+          </defs>
+          <polygon points="50,6 94,90 6,90" fill="none" stroke="url(#gradOuroLogo)" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M30 66 L50 30 L70 66" fill="none" stroke="url(#gradOuroLogo)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="50" cy="30" r="4" fill="url(#gradOuroLogo)"/>
+        </svg>
+      </span>
+      <span class="marca__texto">
+        <span class="marca__nome">Kaprícho</span>
+        <span class="marca__slogan">Barbearia</span>
+      </span>
+    </a>
+
+    <nav class="menu">
+      <ul class="menu__links" data-menu>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#sobre">Sobre nós</a></li>
+        <li><a href="#horarios">Horários</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <a href="pages/agendamento.html" class="btn btn--dourado">
+        <i class="fa-solid fa-calendar-check"></i> Agendar agora
+      </a>
+      <button class="menu-toggle" data-menu-toggle aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- painel do menu mobile (mesma lista, reaproveitada via CSS) -->
+</header>
+
+<div class="menu--mobile-painel" data-menu>
+  <ul class="menu__links">
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#sobre">Sobre nós</a></li>
+    <li><a href="#horarios">Horários</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="pages/agendamento.html" class="btn btn--dourado btn--bloco">
+    <i class="fa-solid fa-calendar-check"></i> Agendar agora
+  </a>
+</div>
+
+<!-- ================================ HERO ================================ -->
+<section class="hero" id="inicio">
+  <div class="hero__grade">
+    <div class="animar-surgir">
+      <span class="eyebrow">Barbearia premium</span>
+      <h1 class="hero__titulo">Cuidado de <span class="texto-dourado">navalha</span>, hora marcada e sem espera.</h1>
+      <p class="hero__texto">Corte, barba e cuidado masculino com técnica apurada. Escolha o serviço, o profissional e o horário — tudo em menos de um minuto, direto do seu celular.</p>
+      <div class="hero__acoes">
+        <a href="pages/agendamento.html" class="btn btn--dourado">
+          <i class="fa-solid fa-calendar-check"></i> Agendar meu horário
+        </a>
+        <a href="#servicos" class="btn btn--contorno">Ver serviços</a>
+      </div>
+      <div class="hero__stats">
+        <div>
+          <div class="hero__stat-num">350+</div>
+          <div class="hero__stat-label">Clientes atendidos</div>
+        </div>
+        <div>
+          <div class="hero__stat-num">3</div>
+          <div class="hero__stat-label">Barbeiros especialistas</div>
+        </div>
+        <div>
+          <div class="hero__stat-num">4.9<i class="fa-solid fa-star" style="font-size:14px;color:var(--dourado-claro)"></i></div>
+          <div class="hero__stat-label">Avaliação média</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__cartao animar-surgir" style="animation-delay:.1s">
+      <div class="hero__cartao-topo">
+        <strong>Seu agendamento</strong>
+        <span>Kaprícho App</span>
+      </div>
+      <div class="hero__cartao-servico">
+        <div class="hero__cartao-icone"><i class="fa-solid fa-scissors"></i></div>
+        <div>
+          <strong>Corte de Cabelo</strong>
+          <span>30 min · R$ 35,00</span>
+        </div>
+      </div>
+      <div class="hero__cartao-linha"><i class="fa-solid fa-calendar-day"></i> Terça-feira, 23 de dezembro</div>
+      <div class="hero__cartao-linha"><i class="fa-solid fa-clock"></i> 13:30</div>
+      <div class="hero__cartao-linha">
+        <i class="fa-solid fa-user"></i> Willian, Alison ou João
+        <div class="hero__cartao-avatares">
+          <div class="avatar-mini">W</div>
+          <div class="avatar-mini">A</div>
+          <div class="avatar-mini">J</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SERVIÇOS ============================== -->
+<section class="secao" id="servicos">
+  <div class="secao__cabecalho">
+    <span class="eyebrow">O que fazemos</span>
+    <h2 class="secao__titulo">Serviços</h2>
+    <p class="secao__texto">Escolha o serviço ideal para o seu estilo e agende em poucos cliques.</p>
+  </div>
+  <div class="servicos-grade" id="grade-servicos" data-servicos>
+    <!-- Cards inseridos dinamicamente por js/agendamento.js (função renderizarServicosHome) -->
+  </div>
+</section>
+
+<!-- ================================ SOBRE ================================ -->
+<section class="secao secao--alt" id="sobre">
+  <div class="sobre-grade">
+    <div class="sobre-visual animar-surgir">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="gradOuroSobre" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8a6a1f"/>
+            <stop offset="0.5" stop-color="#c9a24a"/>
+            <stop offset="1" stop-color="#f0d98f"/>
+          </linearGradient>
+        </defs>
+        <polygon points="50,6 94,90 6,90" fill="none" stroke="url(#gradOuroSobre)" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M30 66 L50 30 L70 66" fill="none" stroke="url(#gradOuroSobre)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="50" cy="30" r="3" fill="url(#gradOuroSobre)"/>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow">Nossa história</span>
+      <h2 class="secao__titulo">Tradição de barbearia, com a praticidade de um app.</h2>
+      <p class="secao__texto">A Kaprícho nasceu da vontade de unir a técnica clássica da navalha com a conveniência que o cliente moderno espera: agendamento simples, horário certo e um atendimento que não sai da régua.</p>
+      <div class="sobre-lista">
+        <div class="sobre-item">
+          <i class="fa-solid fa-award"></i>
+          <div><strong>Barbeiros especialistas</strong><span>Profissionais com anos de experiência em corte e barba.</span></div>
+        </div>
+        <div class="sobre-item">
+          <i class="fa-solid fa-calendar-check"></i>
+          <div><strong>Hora marcada</strong><span>Sem fila de espera: você escolhe o horário que funciona pra você.</span></div>
+        </div>
+        <div class="sobre-item">
+          <i class="fa-solid fa-spray-can-sparkles"></i>
+          <div><strong>Produtos premium</strong><span>Linha completa de produtos para cabelo e barba.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== HORÁRIOS =============================== -->
+<section class="secao" id="horarios">
+  <div class="secao__cabecalho">
+    <span class="eyebrow">Funcionamento</span>
+    <h2 class="secao__titulo">Horários de atendimento</h2>
+  </div>
+  <div class="horarios-grade" id="lista-horarios-home" data-horarios-home>
+    <!-- Preenchido dinamicamente por js/app.js a partir do localStorage -->
+  </div>
+</section>
+
+<!-- =============================== CONTATO =============================== -->
+<section class="secao secao--alt" id="contato">
+  <div class="secao__cabecalho">
+    <span class="eyebrow">Fale com a gente</span>
+    <h2 class="secao__titulo">Contato</h2>
+  </div>
+  <div class="contato-grade">
+    <div class="contato-card">
+      <i class="fa-brands fa-whatsapp"></i>
+      <h4>WhatsApp</h4>
+      <p>(21) 99999-0000</p>
+    </div>
+    <div class="contato-card">
+      <i class="fa-solid fa-location-dot"></i>
+      <h4>Endereço</h4>
+      <p>Rua das Tesouras, 123 — Rio de Janeiro/RJ</p>
+    </div>
+    <div class="contato-card">
+      <i class="fa-brands fa-instagram"></i>
+      <h4>Instagram</h4>
+      <p>@kapricho.barbearia</p>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== RODAPÉ =============================== -->
+<footer class="rodape">
+  <div class="rodape__conteudo">
+    <small>© 2026 Kaprícho Barbearia. Todos os direitos reservados.</small>
+    <div class="rodape__redes">
+      <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    </div>
+    <a href="pages/login.html" style="font-size:12.5px;color:var(--cinza-escuro)">Acesso administrativo</a>
+  </div>
+</footer>
+
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Renderiza os cards de serviço na home a partir do localStorage
+  function renderizarServicosHome() {
+    const container = document.querySelector('[data-servicos]');
+    if (!container) return;
+    const servicos = KaprichoDB.get(DB_KEYS.SERVICOS).filter(s => s.status === 'ativo');
+    if (!servicos.length) {
+      container.innerHTML = '<p class="estado-vazio">Nenhum serviço cadastrado no momento.</p>';
+      return;
+    }
+    container.innerHTML = servicos.map(s => `
+      <div class="servico-card">
+        <div class="servico-card__icone"><i class="fa-solid ${s.icone || 'fa-scissors'}"></i></div>
+        <h3>${s.nome}</h3>
+        <p>${s.descricao || ''}</p>
+        <div class="servico-card__rodape">
+          <span class="servico-card__preco">${formatarMoeda(s.preco)}</span>
+          <span class="servico-card__duracao"><i class="fa-regular fa-clock"></i> ${s.duracao} min</span>
+        </div>
+        <a class="btn btn--contorno btn--bloco" href="pages/agendamento.html?servico=${s.id}">Agendar</a>
+      </div>
+    `).join('');
+  }
+
+  // Renderiza a lista de horários de funcionamento na home
+  function renderizarHorariosHome() {
+    const container = document.querySelector('[data-horarios-home]');
+    if (!container) return;
+    const horarios = KaprichoDB.get(DB_KEYS.HORARIOS);
+    container.innerHTML = horarios.map(h => `
+      <div class="horario-linha">
+        <strong>${h.dia}</strong>
+        ${h.aberto
+          ? `<span class="horario-linha__aberto">${h.abre} às ${h.fecha}</span>`
+          : `<span class="horario-linha__fechado">Fechado</span>`}
+      </div>
+    `).join('');
+  }
+
+  renderizarServicosHome();
+  renderizarHorariosHome();
+</script>
+</body>
+</html>

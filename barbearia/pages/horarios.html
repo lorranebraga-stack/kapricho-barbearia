@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horários — Painel Kaprícho Barbearia</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar__marca">
+      <span class="marca__emblema">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs><linearGradient id="gradOuroLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a1f"/><stop offset="0.5" stop-color="#c9a24a"/><stop offset="1" stop-color="#f0d98f"/></linearGradient></defs>
+          <polygon points="50,6 94,90 6,90" fill="none" stroke="url(#gradOuroLogo)" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M30 66 L50 30 L70 66" fill="none" stroke="url(#gradOuroLogo)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="50" cy="30" r="4" fill="url(#gradOuroLogo)"/>
+        </svg>
+      </span>
+      <span class="marca__texto"><span class="marca__nome">Kaprícho</span><span class="marca__slogan">Barbearia</span></span>
+      <button class="sidebar__fechar-mobile" data-fechar-sidebar aria-label="Fechar menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="sidebar__nav">
+      <div class="sidebar__grupo-titulo">Menu</div>
+      <a href="painel.html" class="sidebar__link"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+      <a href="agendamentos.html" class="sidebar__link"><i class="fa-solid fa-calendar-check"></i> Agendamentos</a>
+      <a href="clientes.html" class="sidebar__link"><i class="fa-solid fa-users"></i> Clientes</a>
+      <a href="colaboradores.html" class="sidebar__link"><i class="fa-solid fa-user-tie"></i> Colaboradores</a>
+      <a href="servicos.html" class="sidebar__link"><i class="fa-solid fa-scissors"></i> Serviços</a>
+      <a href="horarios.html" class="sidebar__link"><i class="fa-solid fa-clock"></i> Horários</a>
+      <a href="configuracoes.html" class="sidebar__link"><i class="fa-solid fa-gear"></i> Configurações</a>
+    </nav>
+    <div class="sidebar__rodape">
+      <div class="sidebar__usuario">
+        <div class="sidebar__usuario-avatar" data-usuario-iniciais>AD</div>
+        <div class="sidebar__usuario-info"><strong data-usuario-nome>Administrador</strong><span data-usuario-cargo>Gestor</span></div>
+      </div>
+      <button class="sidebar__sair" data-logout><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay"></div>
+
+  <div class="admin-main">
+    <header class="topbar">
+      <div class="topbar__esquerda">
+        <button class="topbar__menu-mobile" data-abrir-sidebar aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+        <span class="topbar__titulo">Horários</span>
+      </div>
+      <div class="topbar__direita">
+        <div class="topbar__plano"><strong>Kaprícho Barbearia</strong><span>Plano Gold</span></div>
+        <div class="topbar__avatar" data-usuario-iniciais>AD</div>
+      </div>
+    </header>
+
+    <main class="admin-conteudo">
+      <div class="pagina-cabecalho">
+        <div><h1>Horários de funcionamento</h1><p>Configure os dias e horários de atendimento da barbearia.</p></div>
+        <button class="btn btn--dourado" id="btn-salvar-horarios"><i class="fa-solid fa-floppy-disk"></i> Salvar alterações</button>
+      </div>
+
+      <div class="painel-bloco">
+        <div class="painel-bloco__cabecalho"><h2>Funcionamento semanal</h2></div>
+        <div class="painel-bloco__corpo">
+          <div id="lista-horarios-config" style="display:flex;flex-direction:column;gap:14px"></div>
+        </div>
+      </div>
+
+      <div class="painel-bloco">
+        <div class="painel-bloco__cabecalho">
+          <h2>Bloqueio de datas e feriados</h2>
+        </div>
+        <div class="painel-bloco__corpo">
+          <p style="color:var(--cinza);font-size:13.5px;margin-bottom:16px">Datas bloqueadas não aparecerão como disponíveis no agendamento do cliente (ex: feriados, folgas coletivas).</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+            <input type="date" id="campo-nova-data-bloqueada" class="filtro-select" style="min-width:180px">
+            <input type="text" id="campo-motivo-bloqueio" class="filtro-select" placeholder="Motivo (ex: Feriado - Natal)" style="flex:1;min-width:200px">
+            <button class="btn btn--contorno" id="btn-adicionar-bloqueio"><i class="fa-solid fa-plus"></i> Bloquear data</button>
+          </div>
+          <div id="lista-datas-bloqueadas" style="display:flex;flex-direction:column;gap:10px"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../js/storage.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/admin.js"></script>
+<script src="../js/horarios.js"></script>
+</body>
+</html>
